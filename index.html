@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine ❤️</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+
+body{
+  margin:0;
+  height:100vh;
+  background:#ffc0cb;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.bg-heart{
+  position:fixed;
+  font-size:120px;
+  opacity:0.08;
+  animation:floatBg linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatBg{
+  from{transform:translateY(120vh)}
+  to{transform:translateY(-140vh)}
+}
+
+h1{
+  font-size:26px;
+  line-height:1.4;
+  white-space:pre-line;
+  transition:.3s;
+}
+
+.warning{
+  font-size:34px;
+  margin-bottom:80px;
+}
+
+.buttons{
+  position:relative;
+  width:320px;
+  height:160px;
+  margin-top:20px;
+}
+
+button{
+  padding:14px 28px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  position:absolute;
+}
+
+#yesBtn{
+  background:#ff4d6d;
+  color:white;
+  left:0;
+  top:0;
+  transition:transform .2s;
+}
+
+#yesBtn:hover::after{
+  content:" Of course ❤";
+}
+
+.pulse{
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) scale(2)}
+  50%{transform:translate(-50%,-50%) scale(2.2)}
+  100%{transform:translate(-50%,-50%) scale(2)}
+}
+
+#noBtn{
+  background:#ccc;
+  right:0;
+  top:0;
+  transform:scale(1.4);
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation:floatUp linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">
+Jolie, my beautiful girlfriend and the love of my life…
+Will you be my valentine?
+</h1>
+
+<div class="buttons">
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn")
+const yesBtn=document.getElementById("yesBtn")
+const q=document.getElementById("question")
+
+let noClicks=0
+let noScale=1.4
+
+for(let i=0;i<8;i++){
+  const h=document.createElement("div")
+  h.className="bg-heart"
+  h.innerText="❤️"
+  h.style.left=Math.random()*100+"vw"
+  h.style.animationDuration=30+Math.random()*20+"s"
+  document.body.appendChild(h)
+}
+
+noBtn.onclick=()=>{
+  noClicks++
+  noScale-=0.15
+  if(noClicks<5){
+    const maxX=window.innerWidth-noBtn.offsetWidth
+    const maxY=window.innerHeight-noBtn.offsetHeight
+    noBtn.style.left=Math.random()*maxX+"px"
+    noBtn.style.top=Math.random()*maxY+"px"
+    noBtn.style.transform="scale("+noScale+")"
+  }
+  if(noClicks===5){
+    noBtn.style.display="none"
+    q.innerText="حاج تكبسي نو احسنلك 😠"
+    q.classList.add("warning")
+    yesBtn.style.position="fixed"
+    yesBtn.style.left="50%"
+    yesBtn.style.top="65%"
+    yesBtn.style.transform="translate(-50%,-50%) scale(2)"
+    yesBtn.classList.add("pulse")
+  }
+}
+
+yesBtn.onclick=()=>{
+  yesBtn.style.display="none"
+  q.innerText=""
+  const msg="I knew you wouldn’t say no forever 😉🫂❤️\nI love you my little beautiful stupid princess 💋\nHappy Valentine ❤️"
+  let i=0
+  const t=setInterval(()=>{
+    q.innerText+=msg[i]
+    i++
+    if(i>=msg.length)clearInterval(t)
+  },50)
+  setInterval(()=>{for(let i=0;i<25;i++)createHeart()},200)
+}
+
+function createHeart(){
+  const h=document.createElement("div")
+  h.className="heart"
+  h.innerText="❤️"
+  h.style.left=Math.random()*100+"vw"
+  h.style.fontSize=18+Math.random()*40+"px"
+  h.style.animationDuration=2+Math.random()*2+"s"
+  document.body.appendChild(h)
+  setTimeout(()=>h.remove(),6000)
+}
+</script>
+
+</body>
+</html>
